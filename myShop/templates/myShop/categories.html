@@ -1,0 +1,10 @@
+{% load static %}
+<h2>Категории</h2>
+<ul>
+    {% for cat in categories %}
+        <li><a href="{% url 'category_products' cat.id %}">{{ cat.name }}</a></li>
+    {% empty %}
+        <li>Категорий пока нет</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'products' %}">Все продукты</a>

@@ -1,0 +1,11 @@
+{% load static %}
+<h2>Категория: {{ category.name }}</h2>
+<ul>
+    {% for p in products %}
+        <li>{{ p.name }} — {{ p.price }} сом </li>
+    {% empty %}
+        <li>Нет товаров</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'categories' %}">Назад к категориям</a>
+
